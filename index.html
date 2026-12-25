@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apps - Лендинг</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero__container">
+            <div class="hero__content">
+                <div class="hero__logo">
+                    <img src="logo.png" alt="Логотип Apps">
+                    <span>Apps</span>
+                </div>
+
+                <h1 class="hero__title animate__animated animate__fadeInDown">
+                    Мы Вам поможем,<br>даже если Вы этого не<br>хотите!
+                </h1>
+
+                <p class="hero__subtitle">
+                    Наша компания сама создаст для Вас дизайн,<br>
+                    нарисует картинки и напишет код. Вам останется<br>
+                    только оплатить счета! 😃
+                </p>
+
+                <a href="#form" class="btn btn--yellow btn-hover-effect">Готов заказать...</a>
+            </div>
+
+            <div class="hero__image">
+                <img src="header-img.png" alt="Смартфон с приложением Fashion Talk" class="animate__animated animate__fadeInRight animate__delay-1s">
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <h2 class="features__title">Что Вам необходимо? 📝</h2>
+
+        <div class="features__grid">
+            <div class="feature-card">
+                <img src="f6.png" alt="Иконка карандаша и линейки" class="feature-card__icon icon-float">
+                <h3 class="feature-card__title">Что-то важное!</h3>
+                <p class="feature-card__text">
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <img src="f5.png" alt="Иконка воздушного шара" class="feature-card__icon icon-float icon-delay">
+                <h3 class="feature-card__title">А может быть это?</h3>
+                <p class="feature-card__text">
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <img src="f4.png" alt="Иконка флажка" class="feature-card__icon">
+                <h3 class="feature-card__title">Возможно, и это тоже!!!</h3>
+                <p class="feature-card__text">
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПУНКТ 1. Форма обратного звонка — валидация на атрибутах HTML5 -->
+    <section class="contact-form" id="form">
+        <h2 class="contact-form__title">Форма заказа обратного звонка</h2>
+
+        <form action="#" method="POST" class="form">
+            <input
+                type="text"
+                name="name"
+                placeholder="Ваше имя (не &quot;admin123&quot;)"
+                required
+                minlength="2"
+                maxlength="50"
+                pattern="[А-Яа-яЁёA-Za-z\s\-]{2,50}"
+                title="Имя: только буквы, пробел и дефис, от 2 до 50 символов"
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="E-mail (рабочий, не info@mail.ru)"
+                required
+                maxlength="100"
+                title="Введите корректный e-mail"
+            >
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Телефон (мы не спим, честно!)"
+                required
+                pattern="^(\+7|8)[\s\-\(\)0-9]{10,15}$"
+                title="Телефон в формате +7XXXXXXXXXX или 8XXXXXXXXXX"
+            >
+
+            <textarea
+                name="message"
+                placeholder="Расскажите о вашей IT-боли: Excel, бумажки, хаос?"
+                rows="3"
+                maxlength="500"
+            ></textarea>
+
+            <button type="submit" class="btn btn--yellow btn--full btn-hover-effect">Спасите мой бизнес!</button>
+        </form>
+    </section>
+
+    <!-- ПУНКТ 2. Вторая форма — подписка на рассылку -->
+    <section class="subscribe" id="subscribe">
+        <h2 class="subscribe__title">Подписка на рассылку новостей</h2>
+
+        <form class="form subscribe-form" id="subscribeForm" novalidate>
+            <input
+                type="text"
+                id="subName"
+                name="subName"
+                placeholder="Ваше имя"
+            >
+
+            <input
+                type="email"
+                id="subEmail"
+                name="subEmail"
+                placeholder="E-mail для рассылки"
+            >
+
+            <input
+                type="number"
+                id="subCount"
+                name="subCount"
+                placeholder="Сколько писем в месяц? (1–20)"
+                min="1"
+                max="20"
+            >
+
+            <select id="subTopic" name="subTopic">
+                <option value="">— Выберите тему —</option>
+                <option value="news">Новости компании</option>
+                <option value="promo">Акции и скидки</option>
+                <option value="tech">Технические статьи</option>
+            </select>
+
+            <label class="subscribe__checkbox">
+                <input type="checkbox" id="subAgree" name="subAgree">
+                <span>Согласен получать рассылку</span>
+            </label>
+
+            <button type="submit" class="btn btn--yellow btn--full btn-hover-effect">Подписаться</button>
+        </form>
+
+        <div class="subscribe__result" id="subscribeResult"></div>
+    </section>
+
+    <footer class="footer">
+        <p>© Все на этом сайте защищено</p>
+        <p>БагФикс.ру - Чиним то, что другие сломали (и то, что сломали сами)</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
